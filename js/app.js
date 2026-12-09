@@ -605,7 +605,8 @@ function lessonBingo(){
 }
 
 /* ---------- menu ---------- */
-const chips=(el,list,cur,fn)=>{$(el).innerHTML=list.map(([k,n])=>`<button data-k="${k}" aria-pressed="${String(cur)===String(k)}">${n}</button>`).join('');$(el).onclick=e=>{const b=e.target.closest('button');if(b){fn(b.dataset.k);drawMenu()}}};
+/* a row of choice buttons; after a tap it redraws the sheet it belongs to so the highlight moves */
+const chips=(el,list,cur,fn)=>{$(el).innerHTML=list.map(([k,n])=>`<button data-k="${k}" aria-pressed="${String(cur)===String(k)}">${n}</button>`).join('');$(el).onclick=e=>{const b=e.target.closest('button');if(b){fn(b.dataset.k);if($(el).closest('#style'))drawStyle();else drawMenu()}}};
 function drawMenu(){
   chips('mMark',[['manual','I dab'],['glow','Glow help'],['auto','Auto dab']],PLAY.mark,k=>{PLAY.mark=k;savePLAY();if(G&&PLAY.mark==='auto'&&!G.lesson&&G.status!=='over'){G.cards.forEach((c,ci)=>{const m=calledMask(c);const add=m&~G.marks[ci];if(add){G.marks[ci]|=add;G.dabs+=BG.pop(add)}})}if(G){updateCards();drawBingo()}});
   chips('mAuto',[[0,'Off'],[1,'On']],PLAY.autoClaim?1:0,k=>{PLAY.autoClaim=k==='1';savePLAY()});
@@ -634,7 +635,7 @@ function drawStyle(){
   $('dabCols').innerHTML=Object.entries(DABS).map(([k,c])=>`<button data-k="${k}" aria-pressed="${OPT.dab===k}" aria-label="${k}" style="color:${c}"><svg><use href="#${SHAPES[OPT.shape]}"/></svg></button>`).join('');
   $('dabShapes').innerHTML=Object.entries(SHAPES).map(([k,s])=>`<button data-k="${k}" aria-pressed="${OPT.shape===k}" aria-label="${k}" style="color:${DABS[OPT.dab]}"><svg><use href="#${s}"/></svg></button>`).join('');
   const can=VOICE.available();
-  chips('voiceSet',[[1,'On'],[0,'Off']],SO.voice?1:0,k=>{SO.voice=k==='1';saveSO();if(!SO.voice)VOICE.stop();drawStyle()});
+  chips('voiceSet',[[1,'On'],[0,'Off']],SO.voice?1:0,k=>{SO.voice=k==='1';saveSO();if(!SO.voice)VOICE.stop()});
   $('voiceMore').hidden=!SO.voice||!can;
   const vs=VOICE.voices();$('voiceSel').hidden=VOICE.isApp||vs.length<2;
   if(vs.length>1){const cur=(VOICE.pickVoice()||{}).name;$('voiceSel').innerHTML=vs.map(v=>`<option value="${esc(v.name)}"${v.name===cur?' selected':''}>${esc(v.name.replace(/^(Microsoft|Google)\s+/,''))} (${esc(v.lang)})</option>`).join('')}
