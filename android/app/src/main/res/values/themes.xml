@@ -1,0 +1,9 @@
+<resources>
+    <color name="ic_bg">#8C2340</color>
+    <color name="hall">#4A1024</color>
+    <style name="Theme.Bingo" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/hall</item>
+        <item name="android:colorPrimary">@color/ic_bg</item>
+        <item name="android:colorAccent">#F2B134</item>
+    </style>
+</resources>

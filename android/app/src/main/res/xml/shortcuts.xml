@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="daily" android:enabled="true" android:icon="@drawable/sc_daily"
+        android:shortcutShortLabel="@string/daily" android:shortcutLongLabel="@string/daily_long">
+        <intent android:action="android.intent.action.VIEW" android:data="bingo://daily"
+            android:targetPackage="io.github.mtyoung99.bingo"
+            android:targetClass="io.github.mtyoung99.bingo.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="classic" android:enabled="true" android:icon="@drawable/sc_classic"
+        android:shortcutShortLabel="@string/classic" android:shortcutLongLabel="@string/classic_long">
+        <intent android:action="android.intent.action.VIEW" android:data="bingo://classic"
+            android:targetPackage="io.github.mtyoung99.bingo"
+            android:targetClass="io.github.mtyoung99.bingo.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="ninety" android:enabled="true" android:icon="@drawable/sc_ninety"
+        android:shortcutShortLabel="@string/ninety" android:shortcutLongLabel="@string/ninety">
+        <intent android:action="android.intent.action.VIEW" android:data="bingo://ninety"
+            android:targetPackage="io.github.mtyoung99.bingo"
+            android:targetClass="io.github.mtyoung99.bingo.MainActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="quick" android:enabled="true" android:icon="@drawable/sc_quick"
+        android:shortcutShortLabel="@string/quick" android:shortcutLongLabel="@string/quick_long">
+        <intent android:action="android.intent.action.VIEW" android:data="bingo://quick"
+            android:targetPackage="io.github.mtyoung99.bingo"
+            android:targetClass="io.github.mtyoung99.bingo.MainActivity" />
+    </shortcut>
+</shortcuts>

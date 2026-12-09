@@ -1,0 +1,17 @@
+{
+  "name": "Bingo",
+  "short_name": "Bingo",
+  "description": "Bingo with a caller who reads the numbers out loud and computer players racing you: Classic 75 patterns, 90-Ball, Speedy 30, Power Party and Blackout Jackpot, plus a daily game. Play money only.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#4a1024",
+  "theme_color": "#8c2340",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

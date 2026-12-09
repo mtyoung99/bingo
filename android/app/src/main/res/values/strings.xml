@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Bingo</string>
+    <string name="daily">Daily</string>
+    <string name="daily_long">Daily game</string>
+    <string name="classic">Classic</string>
+    <string name="classic_long">Classic 75</string>
+    <string name="ninety">90-Ball</string>
+    <string name="quick">Speedy</string>
+    <string name="quick_long">Speedy 30</string>
+</resources>
