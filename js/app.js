@@ -19,7 +19,9 @@ function applyTheme(){
   const T=THEMES[OPT.theme]||THEMES.parlor,r=document.documentElement.style;
   r.setProperty('--bg1',T.bg[0]);r.setProperty('--bg2',T.bg[1]);r.setProperty('--acc',T.acc);r.setProperty('--acci',T.acci);
   r.setProperty('--dab',DABS[OPT.dab]||DABS.pink);
-  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=T.bg[0];
+  // a chosen background (the same set as Solitaire's tables) sits behind every screen
+  const edge=BACKDROP.set(OPT.bg,OPT.bgmove,OPT.theme==='midnight'),c=edge||T.bg[0];
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=c;BACKDROP.bars(c);
 }
 const coinSvg='<svg class="coin"><use href="#iCoin"/></svg>';
 
@@ -632,6 +634,8 @@ function setSnd(){$('gSnd').innerHTML=SO.mute?'<svg class="i" viewBox="0 0 24 24
 $('gSnd').addEventListener('click',()=>{SO.mute=!SO.mute;saveSO();setSnd();SND.music();if(SO.mute)VOICE.stop()});
 function drawStyle(){
   $('themes').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button class="sty" data-t="${k}" aria-pressed="${OPT.theme===k}"><i style="background:radial-gradient(circle at 70% 50%,${t.acc} 0 14%,transparent 15%),linear-gradient(135deg,${t.bg[0]},${t.bg[1]})"></i>${t.name}</button>`).join('');
+  BACKDROP.picker($('bgSet'),{value:OPT.bg,move:OPT.bgmove,night:OPT.theme==='midnight',orig:{name:'Original',bg:'radial-gradient(120% 80% at 50% 25%,var(--bg1),var(--bg2))'},accent:'var(--acc)',
+    onChange:(v,mv)=>{OPT.bg=v;OPT.bgmove=mv;saveOPT();applyTheme();drawStyle()}});
   $('dabCols').innerHTML=Object.entries(DABS).map(([k,c])=>`<button data-k="${k}" aria-pressed="${OPT.dab===k}" aria-label="${k}" style="color:${c}"><svg><use href="#${SHAPES[OPT.shape]}"/></svg></button>`).join('');
   $('dabShapes').innerHTML=Object.entries(SHAPES).map(([k,s])=>`<button data-k="${k}" aria-pressed="${OPT.shape===k}" aria-label="${k}" style="color:${DABS[OPT.dab]}"><svg><use href="#${s}"/></svg></button>`).join('');
   const can=VOICE.available();
