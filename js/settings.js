@@ -13,7 +13,7 @@ function niceDay(d){const[y,m,dd]=d.split('-').map(Number);return new Date(y,m-1
 
 /* ---------- options ---------- */
 // look
-let OPT=Object.assign({theme:'parlor',dab:'pink',shape:'daisy'},store.get('bg-style-v1',{}));
+let OPT=Object.assign({theme:'parlor',dab:'pink',shape:'daisy',bg:'',bgmove:true},store.get('bg-style-v1',{}));
 // sound and the caller (music starts off so the caller is easy to hear)
 let SO=Object.assign({sfx:true,music:false,vol:.35,mute:false,voice:true,voiceName:'',rate:1,fun:false},store.get('bg-sound-v1',{}));
 // how you play
